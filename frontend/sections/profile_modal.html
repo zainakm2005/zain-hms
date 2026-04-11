@@ -1,0 +1,24 @@
+<div id="profileModalRec" class="modal" style="display:none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('profileModalRec')">&times;</span>
+        <h2>Edit Profile</h2>
+        <form id="profileFormRec">
+            <div class="form-group">
+                <label>Display Name</label>
+                <input type="text" id="profileDisplayNameRec" placeholder="Your name">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="profileEmailInputRec" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label>Profile Picture</label>
+                <input type="file" id="profileAvatarInputRec" accept="image/*">
+                <div id="profileAvatarPreviewRecContainer" style="margin-top:8px;display:none;">
+                    <img id="profileAvatarPreviewRec" src="" alt="current avatar" style="max-height:60px;border-radius:50%;" />
+                </div>
+            </div>
+            <button type="submit" class="btn-primary">Save Profile</button>
+        </form>
+    </div>
+</div>

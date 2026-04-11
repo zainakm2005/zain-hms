@@ -1,0 +1,7 @@
+appointment_id,patient_id,doctor_id,appointment_date,appointment_time,status,reason,created_at
+1,1,1,2026-02-25,10:00:00,scheduled,Checkup,2026-03-03 17:20:36
+2,2,2,2026-02-26,14:00:00,scheduled,Follow-up,2026-03-03 17:20:36
+3,4,3,2026-03-04,00:47,completed,,2026-03-03 19:21:03
+4,3,5,2026-03-04,00:54,completed,,2026-03-03 19:22:17
+5,2,4,2026-03-04,00:45,cancelled,,2026-03-03 19:22:57
+6,3,6,2026-03-07,14:03,completed,check up,2026-03-07 08:35:51

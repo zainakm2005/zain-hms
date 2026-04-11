@@ -1,0 +1,203 @@
+================================================================================
+ZAIN HMS - COMPLETE STARTUP GUIDE (FIXED VERSION)
+================================================================================
+
+IMPORTANT: All backend errors have been fixed!
+
+================================================================================
+STEP 1: PREPARE YOUR ENVIRONMENT
+================================================================================
+
+1. Open PowerShell
+2. Navigate to your project directory:
+   cd C:\Users\ZAIN\Desktop\zain hms
+
+3. Activate the virtual environment:
+   & ".\.venv\Scripts\Activate.ps1"
+   
+   You should see (.venv) at the beginning of your prompt:
+   (.venv) PS C:\Users\ZAIN\Desktop\zain hms>
+
+================================================================================
+STEP 2: START THE BACKEND SERVER
+================================================================================
+
+1. In the activated PowerShell, navigate to backend:
+   cd backend
+
+2. Start the Flask server:
+   python app.py
+
+3. You should see output like:
+   WARNING: This is a development server. Do not use it in production.
+   Running on http://127.0.0.1:5000
+   
+   If you see any errors, they will be displayed here.
+
+================================================================================
+STEP 3: OPEN THE FRONTEND IN A BROWSER
+================================================================================
+
+1. Open a new browser tab/window (Chrome, Edge, Firefox, etc.)
+
+2. Go to: http://localhost:5000
+
+3. You should see the LOGIN PAGE with two input fields:
+   - Username
+   - Password
+
+4. Login with these credentials:
+   Username: admin
+   Password: admin123
+
+5. You will be taken to the ADMIN DASHBOARD
+
+================================================================================
+STEP 4: TEST ADDING DATA
+================================================================================
+
+Once you're in the Admin Dashboard:
+
+A. Adding a Patient:
+   1. Click "Patients" in the left sidebar
+   2. Click "+ Add Patient" button
+   3. Fill in the form fields:
+      - First Name
+      - Last Name
+      - Email
+      - Phone
+      - Date of Birth
+      - Gender
+      - Blood Group
+      - City
+      - Address
+   4. Click "Save Patient"
+   5. You should see the new patient in the list below
+
+B. Adding a Doctor:
+   1. Click "Doctors" in the left sidebar
+   2. Click "+ Add Doctor" button
+   3. Fill in the form fields:
+      - First Name
+      - Last Name
+      - Email
+      - Phone
+      - Specialization
+      - License Number
+      - Department
+   4. Click "Save Doctor"
+
+C. Adding an Appointment:
+   1. Click "Appointments" in the left sidebar
+   2. Click "+ Add Appointment" button
+   3. Fill in:
+      - Patient (select from dropdown)
+      - Doctor (select from dropdown)
+      - Date
+      - Time (NEW - We fixed this!)
+      - Reason
+   4. Click "Save Appointment"
+
+D. Adding Staff:
+   1. Click "Staff" in the left menu (if visible) or via admin features
+   2. Click "+ Add Staff" button
+   3. Fill in:
+      - First Name
+      - Last Name
+      - Position
+      - Department
+      - Phone
+      - Email
+      - Hire Date (NEW - We fixed this!)
+      - Salary (NEW - We fixed this!)
+   4. Click "Save Staff"
+
+E. Adding Billing:
+   1. Click "Billing Management" option
+   2. Click "+ Add Bill" button
+   3. Fill in:
+      - Patient (select from dropdown)
+      - Amount
+      - Description
+   4. Click "Save Bill"
+
+F. Adding Medical Records:
+   1. Click "Medical Records" option
+   2. Click "+ Add Record" button
+   3. Fill in:
+      - Patient (select from dropdown)
+      - Doctor (select from dropdown)
+      - Diagnosis
+      - Prescription
+      - Notes (if needed)
+   4. Click "Save Record"
+
+================================================================================
+WHAT WAS FIXED
+================================================================================
+
+Backend Fixes (app.py):
+✓ Patients API - Now captures: date_of_birth, gender (was missing)
+✓ Doctors API - Now captures: license_number (was missing)
+✓ Appointments API - Now captures: appointment_time (was missing!)
+✓ Staff API - Now captures: hire_date, salary (was missing)
+✓ Billing API - Fixed column names (payment_status, payment_date)
+✓ Medical Records API - Fixed column names and data retrieval
+✓ All endpoints now use .get() to avoid crashes on missing optional fields
+✓ GET endpoints now return patient/doctor names for proper display
+
+Frontend Fixes (admin.html):
+✓ Added "Doctors" menu item to sidebar
+✓ Added "Profile Settings" option under Settings menu
+✓ All form fields are properly configured
+
+JavaScript Fixes (admin.js):
+✓ Added settings sub-navigation switching functionality
+✓ Added appointment_time field to be sent with requests
+✓ All API calls properly formatted
+
+================================================================================
+IF YOU SEE ERRORS
+================================================================================
+
+If you still see an error:
+
+1. Check the terminal running the Flask server for error messages
+2. Open your browser's Developer Console (Press F12)
+3. Go to the "Console" tab and look for red error messages
+4. Check the "Network" tab to see if API calls are being made
+5. Look for a response status (2xx is good, 4xx/5xx means error)
+
+Common Issues:
+- "Cannot GET /api/...": Backend server might not be running
+- "Connection refused": Make sure backend server is started on http://localhost:5000
+- "Invalid credentials": Use "admin" / "admin123" for login
+- Form data not saving: Check browser console for detailed error messages
+
+================================================================================
+DATABASE
+================================================================================
+
+The database file is located at:
+C:\Users\ZAIN\Desktop\zain hms\database\zain_hms.db
+
+If you want to reset everything to fresh data:
+1. Stop the Flask server (Ctrl+C)
+2. Delete: database\zain_hms.db
+3. Start the Flask server again (it will recreate the database)
+
+================================================================================
+QUICK REFERENCE
+================================================================================
+
+Login Page: http://localhost:5000
+Admin Username: admin
+Admin Password: admin123
+
+Reception Username: reception
+Reception Password: reception123
+
+Backend runs on: http://127.0.0.1:5000
+Frontend is served from: http://localhost:5000
+
+================================================================================

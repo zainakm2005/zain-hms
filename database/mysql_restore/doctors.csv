@@ -1,0 +1,7 @@
+doctor_id,first_name,last_name,email,phone,specialization,license_number,department,availability,created_at
+1,Ahmad,Khan,ahmad@hospital.com,03001111111,Cardiology,,Cardiology,,2026-03-03 17:20:36
+2,Fatima,Ali,fatima@hospital.com,03002222222,Pediatrics,,Pediatrics,,2026-03-03 17:20:36
+3,Hassan,Ahmed,hassan@hospital.com,03003333333,General Medicine,,General,,2026-03-03 17:20:36
+4,kana,malak,hina@hospital.com,03004444444,Pediatrics,099,Pediatrics,,2026-03-03 17:20:36
+5,mohamed,khan,mohamedkhan@gmaiil.com,0099886688,Radiology,1234,Radiology,,2026-03-03 18:12:17
+6,aayeesha,noureen,noureen@gmail.com,9943617012,General Medicine,143,Dermatology,,2026-03-07 08:34:35

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zain HMS - Reception Panel</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="reception-page">
+    <div class="reception-container">
+        <!-- Sidebar -->
+          <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">🏥</div>
+                <h2>ZAIN HMS</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-section="patients">
+                    <span class="icon">👥</span> Patients
+                </a>
+                <a href="#" class="nav-item" data-section="doctors">
+                    <span class="icon">👨‍⚕️</span> Doctors
+                </a>
+                <a href="#" class="nav-item" data-section="appointments">
+                    <span class="icon">📅</span> Appointments
+                </a>
+                <a href="#" class="nav-item" data-section="beds">
+                    <span class="icon">🛏️</span> Beds
+                </a>
+                <a href="#" class="nav-item" data-section="booking">
+                    <span class="icon">B</span> Booking
+                </a>
+                <a href="#" class="nav-item" data-section="outpatient">
+                    <span class="icon">O</span> Outpatient
+                </a>
+                <a href="#" class="nav-item" data-section="reports">
+                    <span class="icon">📑</span> Reports
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="social-icons">
+                    <a href="https://github.com/zainakm2005" target="_blank" class="social-icon github" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/r%E1%B4%80s%CA%9C%C9%AA%E1%B4%85%E1%B4%87%E1%B4%87%C9%B4-a%E1%B4%8B%E1%B4%8D-6498b5396?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-icon linkedin" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <h1 id="pageTitle">Reception Dashboard</h1>
+                <div class="user-info">
+                    <span id="username"></span>
+                    <span class="role-badge reception">Reception</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section active"></div>
+
+            <!-- Book Appointment Section (existing patient only) -->
+            <div id="booking" class="section"></div>
+
+            <!-- Outpatient booking section -->
+            <div id="outpatient" class="section"></div>
+
+
+
+
+
+            <div id="appointments" class="section"></div>
+
+            <!-- Reports Section -->
+            <div id="reports" class="section"></div>
+
+            <!-- Patients Section -->
+            <div id="patients" class="section"></div>
+
+            <!-- Doctors Section -->
+            <div id="doctors" class="section"></div>
+
+            <!-- Beds Section -->
+            <div id="beds" class="section"></div>
+
+            <!-- Settings Section -->
+            <div id="settings" class="section"></div>
+        </div>
+
+        <!-- Modals -->
+        <div id="modals"></div>
+    </div>
+
+    <!-- Separated reception JavaScript modules -->
+    <!-- IMPORTANT: reception-init depends on functions defined in the modules below -->
+    <script src="/panels/reception/js/reception-navigation.js"></script>
+    <script src="/panels/reception/js/reception-dashboard.js"></script>
+    <script src="/panels/reception/js/reception-patients.js"></script>
+    <script src="/panels/reception/js/reception-doctors.js"></script>
+    <script src="/panels/reception/js/reception-appointments.js"></script>
+    <script src="/panels/reception/js/reception-beds.js"></script>
+    <script src="/panels/reception/js/reception-booking.js"></script>
+    <script src="/panels/reception/js/reception-reports.js"></script>
+    <script src="/panels/reception/js/reception-settings.js"></script>
+    <script src="/panels/reception/js/reception-init.js"></script>
+</body>
+</html>
+
+

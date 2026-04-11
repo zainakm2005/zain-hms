@@ -1,0 +1,2 @@
+billing_id,patient_id,amount,payment_status,payment_date,description,created_at
+1,1,5000.0,pending,2026-02-20,Consultation,2026-02-26 09:09:38

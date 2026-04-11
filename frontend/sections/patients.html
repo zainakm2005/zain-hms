@@ -1,0 +1,8 @@
+<div id="patients-header"></div>
+<div id="patients-search"></div>
+<div id="patients-table"></div>
+<script>
+fetch('/sections/components/patients_header.html').then(r => r.text()).then(h => document.getElementById('patients-header').innerHTML = h);
+fetch('/sections/components/patients_search.html').then(r => r.text()).then(h => document.getElementById('patients-search').innerHTML = h);
+fetch('/sections/components/patients_table.html').then(r => r.text()).then(h => document.getElementById('patients-table').innerHTML = h);
+</script>

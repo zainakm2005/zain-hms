@@ -1,0 +1,3 @@
+user_id,username,password,role,email,created_at
+1,admin,pbkdf2:sha256:600000$Sc5z63k6NiQy5fAZ$614241ea4748c966b1d4f29075e5b52a0b0aa5bb8ff8b4be22c2bbabb5805d5b,admin,admin@hospital.com,2026-02-26 09:09:38
+2,reception,pbkdf2:sha256:600000$tjJMN2AkCr7IxyEG$5b572482a462433af3e1afc4a66fc5992bc38503d098c4fd3523dae5fec6da49,reception,reception@hospital.com,2026-02-26 09:09:38

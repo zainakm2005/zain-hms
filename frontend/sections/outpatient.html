@@ -1,0 +1,6 @@
+<div id="outpatient-header"></div>
+<div id="outpatient-form"></div>
+<script>
+fetch('/sections/components/outpatient_header.html').then(r => r.text()).then(h => document.getElementById('outpatient-header').innerHTML = h);
+fetch('/sections/components/outpatient_form.html').then(r => r.text()).then(h => document.getElementById('outpatient-form').innerHTML = h);
+</script>

@@ -1,0 +1,325 @@
+{
+  "users": [
+    {
+      "user_id": 1,
+      "username": "admin",
+      "password": "pbkdf2:sha256:600000$TdQfKrOLAvyq6Bh8$a0b53152c7728f54a070167039254e56684a6646c191e05a92cb566ce6ca2a5e",
+      "role": "admin",
+      "email": "admin@hospital.com",
+      "created_at": "2026-03-03 17:20:36",
+      "display_name": null,
+      "avatar": null
+    },
+    {
+      "user_id": 2,
+      "username": "reception",
+      "password": "pbkdf2:sha256:600000$bEz21xsySqd7lIo7$6ed845cd86aca9ec42f6a8e5a24c9dcd8fc30f102733fe4a742a3cba3060d325",
+      "role": "reception",
+      "email": "reception@hospital.com",
+      "created_at": "2026-03-03 17:20:36",
+      "display_name": "reception",
+      "avatar": null
+    }
+  ],
+  "sqlite_sequence": [
+    {
+      "name": "users",
+      "seq": 2
+    },
+    {
+      "name": "doctors",
+      "seq": 6
+    },
+    {
+      "name": "patients",
+      "seq": 5
+    },
+    {
+      "name": "appointments",
+      "seq": 6
+    },
+    {
+      "name": "beds",
+      "seq": 3
+    },
+    {
+      "name": "billing",
+      "seq": 4
+    }
+  ],
+  "patients": [
+    {
+      "patient_id": 1,
+      "first_name": "Ahmed",
+      "last_name": "Hassan",
+      "email": "ahmed@email.com",
+      "phone": "03001234567",
+      "date_of_birth": null,
+      "gender": null,
+      "address": "Street 1",
+      "city": "Karachi",
+      "blood_group": "O+",
+      "medical_history": null,
+      "created_at": "2026-03-03 17:20:36"
+    },
+    {
+      "patient_id": 2,
+      "first_name": "Ayesha",
+      "last_name": "Khan",
+      "email": "ayesha@email.com",
+      "phone": "03009876543",
+      "date_of_birth": null,
+      "gender": null,
+      "address": "Street 2",
+      "city": "Lahore",
+      "blood_group": "A+",
+      "medical_history": null,
+      "created_at": "2026-03-03 17:20:36"
+    },
+    {
+      "patient_id": 3,
+      "first_name": "zain",
+      "last_name": "akm",
+      "email": "zainakm@gmail.com",
+      "phone": "0987654321",
+      "date_of_birth": "2005-07-29",
+      "gender": "Other",
+      "address": "street 10",
+      "city": "knr",
+      "blood_group": "A+",
+      "medical_history": null,
+      "created_at": "2026-03-03 18:09:58"
+    },
+    {
+      "patient_id": 4,
+      "first_name": "john",
+      "last_name": "doe",
+      "email": "joeai@gmail.com",
+      "phone": "0099887700",
+      "date_of_birth": "2000-07-20",
+      "gender": "Male",
+      "address": "north hamten town",
+      "city": "america",
+      "blood_group": "A+",
+      "medical_history": null,
+      "created_at": "2026-03-03 18:11:21"
+    },
+    {
+      "patient_id": 5,
+      "first_name": "rifaya",
+      "last_name": "nisha",
+      "email": "rifayinisha@gmail.com",
+      "phone": "9988006677",
+      "date_of_birth": "1998-06-07",
+      "gender": "Female",
+      "address": "2nd street",
+      "city": "aym",
+      "blood_group": "B+",
+      "medical_history": null,
+      "created_at": "2026-03-07 08:33:23"
+    }
+  ],
+  "doctors": [
+    {
+      "doctor_id": 1,
+      "first_name": "Ahmad",
+      "last_name": "Khan",
+      "email": "ahmad@hospital.com",
+      "phone": "03001111111",
+      "specialization": "Cardiology",
+      "license_number": null,
+      "department": "Cardiology",
+      "availability": null,
+      "created_at": "2026-03-03 17:20:36"
+    },
+    {
+      "doctor_id": 2,
+      "first_name": "Fatima",
+      "last_name": "Ali",
+      "email": "fatima@hospital.com",
+      "phone": "03002222222",
+      "specialization": "Pediatrics",
+      "license_number": null,
+      "department": "Pediatrics",
+      "availability": null,
+      "created_at": "2026-03-03 17:20:36"
+    },
+    {
+      "doctor_id": 3,
+      "first_name": "Hassan",
+      "last_name": "Ahmed",
+      "email": "hassan@hospital.com",
+      "phone": "03003333333",
+      "specialization": "General Medicine",
+      "license_number": null,
+      "department": "General",
+      "availability": null,
+      "created_at": "2026-03-03 17:20:36"
+    },
+    {
+      "doctor_id": 4,
+      "first_name": "kana",
+      "last_name": "malak",
+      "email": "hina@hospital.com",
+      "phone": "03004444444",
+      "specialization": "Pediatrics",
+      "license_number": "099",
+      "department": "Pediatrics",
+      "availability": null,
+      "created_at": "2026-03-03 17:20:36"
+    },
+    {
+      "doctor_id": 5,
+      "first_name": "mohamed",
+      "last_name": "khan",
+      "email": "mohamedkhan@gmaiil.com",
+      "phone": "0099886688",
+      "specialization": "Radiology",
+      "license_number": "1234",
+      "department": "Radiology",
+      "availability": null,
+      "created_at": "2026-03-03 18:12:17"
+    },
+    {
+      "doctor_id": 6,
+      "first_name": "aayeesha",
+      "last_name": "noureen",
+      "email": "noureen@gmail.com",
+      "phone": "9943617012",
+      "specialization": "General Medicine",
+      "license_number": "143",
+      "department": "Dermatology",
+      "availability": null,
+      "created_at": "2026-03-07 08:34:35"
+    }
+  ],
+  "appointments": [
+    {
+      "appointment_id": 1,
+      "patient_id": 1,
+      "doctor_id": 1,
+      "appointment_date": "2026-02-25",
+      "appointment_time": "10:00:00",
+      "status": "scheduled",
+      "reason": "Checkup",
+      "created_at": "2026-03-03 17:20:36"
+    },
+    {
+      "appointment_id": 2,
+      "patient_id": 2,
+      "doctor_id": 2,
+      "appointment_date": "2026-02-26",
+      "appointment_time": "14:00:00",
+      "status": "scheduled",
+      "reason": "Follow-up",
+      "created_at": "2026-03-03 17:20:36"
+    },
+    {
+      "appointment_id": 3,
+      "patient_id": 4,
+      "doctor_id": 3,
+      "appointment_date": "2026-03-04",
+      "appointment_time": "00:47",
+      "status": "completed",
+      "reason": "",
+      "created_at": "2026-03-03 19:21:03"
+    },
+    {
+      "appointment_id": 4,
+      "patient_id": 3,
+      "doctor_id": 5,
+      "appointment_date": "2026-03-04",
+      "appointment_time": "00:54",
+      "status": "completed",
+      "reason": null,
+      "created_at": "2026-03-03 19:22:17"
+    },
+    {
+      "appointment_id": 5,
+      "patient_id": 2,
+      "doctor_id": 4,
+      "appointment_date": "2026-03-04",
+      "appointment_time": "00:45",
+      "status": "cancelled",
+      "reason": null,
+      "created_at": "2026-03-03 19:22:57"
+    },
+    {
+      "appointment_id": 6,
+      "patient_id": 3,
+      "doctor_id": 6,
+      "appointment_date": "2026-03-07",
+      "appointment_time": "14:03",
+      "status": "completed",
+      "reason": "check up",
+      "created_at": "2026-03-07 08:35:51"
+    }
+  ],
+  "beds": [
+    {
+      "bed_id": 1,
+      "bed_number": "A1",
+      "ward": "ICU",
+      "status": null,
+      "patient_id": null,
+      "created_at": "2026-03-03 17:20:36"
+    },
+    {
+      "bed_id": 2,
+      "bed_number": "A2",
+      "ward": "ICU",
+      "status": "occupied",
+      "patient_id": 1,
+      "created_at": "2026-03-03 17:20:36"
+    },
+    {
+      "bed_id": 3,
+      "bed_number": "A3",
+      "ward": "ICU",
+      "status": "available",
+      "patient_id": null,
+      "created_at": "2026-03-07 08:36:35"
+    }
+  ],
+  "departments": [],
+  "staff": [],
+  "billing": [
+    {
+      "billing_id": 1,
+      "patient_id": 1,
+      "amount": 5000.0,
+      "payment_status": "pending",
+      "payment_date": "2026-02-20",
+      "description": "Consultation",
+      "created_at": "2026-03-03 17:20:36"
+    },
+    {
+      "billing_id": 2,
+      "patient_id": 4,
+      "amount": 700.0,
+      "payment_status": "paid",
+      "payment_date": "2026-03-04",
+      "description": "appointment",
+      "created_at": "2026-03-03 19:21:03"
+    },
+    {
+      "billing_id": 3,
+      "patient_id": 3,
+      "amount": 400.0,
+      "payment_status": "paid",
+      "payment_date": "2026-03-04",
+      "description": "appointment",
+      "created_at": "2026-03-03 19:23:09"
+    },
+    {
+      "billing_id": 4,
+      "patient_id": 3,
+      "amount": 143.0,
+      "payment_status": "paid",
+      "payment_date": "2026-03-07",
+      "description": "appointment",
+      "created_at": "2026-03-07 08:35:51"
+    }
+  ],
+  "medical_records": []
+}

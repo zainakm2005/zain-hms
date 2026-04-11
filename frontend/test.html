@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HMS - System Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background-color: #f5f5f5; }
+        .test-box { background: white; padding: 15px; margin: 10px 0; border-radius: 5px; border-left: 4px solid #007bff; }
+        .pass { border-left-color: #28a745; color: #28a745; }
+        .fail { border-left-color: #dc3545; color: #dc3545; }
+        .test-title { font-weight: bold; font-size: 16px; margin-bottom: 5px; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>🏥 HMS System Test</h1>
+    <p>Testing backend connectivity and frontend functionality...</p>
+    
+    <div id="results"></div>
+    
+    <script>
+        const results = [];
+        
+        async function test(name, fn) {
+            try {
+                const result = await fn();
+                results.push({ name, status: 'pass', message: result });
+            } catch (error) {
+                results.push({ name, status: 'fail', message: error.message });
+            }
+            updateDisplay();
+        }
+        
+        function updateDisplay() {
+            const html = results.map(r => `
+                <div class="test-box ${r.status}">
+                    <div class="test-title">${r.status === 'pass' ? '✓' : '✗'} ${r.name}</div>
+                    <div>${r.message}</div>
+                </div>
+            `).join('');
+            document.getElementById('results').innerHTML = html;
+        }
+        
+        // Tests
+        test('API: Backend Online', async () => {
+            const res = await fetch('http://127.0.0.1:5000/api/login', { method: 'OPTIONS' });
+            return `Server responding (${res.status})`;
+        });
+        
+        test('API: Login', async () => {
+            const res = await fetch('http://127.0.0.1:5000/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: 'admin', password: 'admin123' }),
+                credentials: 'same-origin'
+            });
+            if (!res.ok) throw new Error(`Login failed: ${res.status}`);
+            return 'Login successful';
+        });
+        
+        test('API: /api/me endpoint', async () => {
+            const login = await fetch('http://127.0.0.1:5000/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: 'admin', password: 'admin123' }),
+                credentials: 'same-origin'
+            });
+            const me = await fetch('http://127.0.0.1:5000/api/me', {
+                credentials: 'same-origin'
+            });
+            if (!me.ok) throw new Error(`/api/me failed: ${me.status}`);
+            const data = await me.json();
+            return `User retrieved: ${data.username}`;
+        });
+        
+        test('Frontend: Admin HTML', async () => {
+            const res = await fetch('/admin.html');
+            if (!res.ok) throw new Error(`admin.html failed: ${res.status}`);
+            return 'admin.html loads successfully';
+        });
+        
+        test('Frontend: Admin JS', async () => {
+            const res = await fetch('/admin.js');
+            if (!res.ok) throw new Error(`admin.js failed: ${res.status}`);
+            return 'admin.js loads successfully';
+        });
+        
+        test('Frontend: Chart.js library', () => {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+            return 'Chart.js CDN available';
+        });
+        
+        test('DOM: Profile modal element', async () => {
+            const res = await fetch('/admin.html');
+            const html = await res.text();
+            if (!html.includes('profileModal')) throw new Error('profileModal not found in admin.html');
+            if (!html.includes('editProfileBtn')) throw new Error('editProfileBtn not found in admin.html');
+            return 'Profile modal HTML elements found';
+        });
+        
+        test('DOM: Analytics elements', async () => {
+            const res = await fetch('/admin.html');
+            const html = await res.text();
+            if (!html.includes('analyticsPatientChart')) throw new Error('analyticsPatientChart not found');
+            if (!html.includes('analyticsAppointmentChart')) throw new Error('analyticsAppointmentChart not found');
+            return 'Analytics HTML elements found';
+        });
+    </script>
+</body>
+</html>

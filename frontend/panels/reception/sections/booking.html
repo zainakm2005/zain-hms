@@ -1,0 +1,6 @@
+<div id="booking-header"></div>
+<div id="booking-form"></div>
+<script>
+fetch('/panels/reception/sections/components/booking_header.html').then(r => r.text()).then(h => document.getElementById('booking-header').innerHTML = h);
+fetch('/panels/reception/sections/components/booking_form.html').then(r => r.text()).then(h => document.getElementById('booking-form').innerHTML = h);
+</script>

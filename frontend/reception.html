@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zain HMS - Reception Panel</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="reception-page">
+    <div class="reception-container">
+        <!-- Sidebar -->
+          <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">🏥</div>
+                <h2>ZAIN HMS</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-section="patients">
+                    <span class="icon">👥</span> Patients
+                </a>
+                <a href="#" class="nav-item" data-section="doctors">
+                    <span class="icon">👨‍⚕️</span> Doctors
+                </a>
+                <a href="#" class="nav-item" data-section="appointments">
+                    <span class="icon">📅</span> Appointments
+                </a>
+                <a href="#" class="nav-item" data-section="beds">
+                    <span class="icon">🛏️</span> Beds
+                </a>
+                <a href="#" class="nav-item" data-section="ai">
+                    <span class="icon">🤖</span> AI Assistant
+                </a>
+                <a href="#" class="nav-item" data-section="reports">
+                    <span class="icon">📑</span> Reports
+                </a>
+                <a href="#" class="nav-item" data-section="analytics">
+                    <span class="icon">📈</span> Analytics
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <h1 id="pageTitle">Reception Dashboard</h1>
+                <div class="user-info">
+                    <span id="username"></span>
+                    <span class="role-badge reception">Reception</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section active"></div>
+
+            <!-- Book Appointment Section (existing patient only) -->
+            <div id="booking" class="section"></div>
+
+            <!-- Outpatient booking section -->
+            <div id="outpatient" class="section"></div>
+
+
+
+
+
+            <div id="appointments" class="section"></div>
+
+            <!-- Reports Section -->
+            <div id="reports" class="section"></div>
+
+            <!-- Patients Section -->
+            <div id="patients" class="section"></div>
+
+            <!-- Doctors Section -->
+            <div id="doctors" class="section"></div>
+
+            <!-- Beds Section -->
+            <div id="beds" class="section"></div>
+
+            <!-- Settings Section -->
+            <div id="settings" class="section"></div>
+        </div>
+
+        <!-- Modals -->
+        <div id="modals"></div>
+    </div>
+
+    <script src="/reception.js?v=2"></script>
+</body>
+</html>

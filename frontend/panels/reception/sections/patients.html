@@ -1,0 +1,27 @@
+<div id="patients-header"></div>
+<div id="patients-search"></div>
+<div id="patients-table"></div>
+
+<script>
+
+async function loadPatientsSection(){
+
+const header = await fetch('/panels/reception/sections/components/patients_header.html').then(r=>r.text());
+document.getElementById('patients-header').innerHTML = header;
+
+const search = await fetch('/panels/reception/sections/components/patients_search.html').then(r=>r.text());
+document.getElementById('patients-search').innerHTML = search;
+
+const table = await fetch('/panels/reception/sections/components/patients_table.html').then(r=>r.text());
+document.getElementById('patients-table').innerHTML = table;
+
+// load patients AFTER table exists
+if(typeof loadPatients === "function"){
+loadPatients();
+}
+
+}
+
+loadPatientsSection();
+
+</script>

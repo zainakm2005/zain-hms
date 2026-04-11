@@ -1,0 +1,23 @@
+<div id="editAppointmentModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('editAppointmentModal')">&times;</span>
+        <h2>Edit Appointment</h2>
+        <form id="editAppointmentForm">
+            <input type="hidden" id="editAppointmentId">
+            <div class="form-group">
+                <label>Status</label>
+                <select id="editAppointmentStatus" required>
+                    <option value="scheduled">Scheduled</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div class="form-group" id="editAmountGroup" style="display:none;">
+                <label>Billing Amount</label>
+                <input type="number" id="editAppointmentAmount" step="0.01" placeholder="Enter billing amount">
+                <small class="note">(visible when status = completed; you can update this later and report revenue will refresh)</small>
+            </div>
+            <button type="submit" class="btn-primary">Save</button>
+        </form>
+    </div>
+</div>

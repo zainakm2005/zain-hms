@@ -1,0 +1,23 @@
+<div id="beds-header"></div>
+<div id="beds-container"></div>
+
+<script>
+
+async function loadBedsSection(){
+
+const header = await fetch('/panels/reception/sections/components/beds_header.html').then(r=>r.text());
+document.getElementById('beds-header').innerHTML = header;
+
+const container = await fetch('/panels/reception/sections/components/beds_grid.html').then(r=>r.text());
+document.getElementById('beds-container').innerHTML = container;
+
+// load beds AFTER container exists
+if(typeof loadBeds === "function"){
+loadBeds();
+}
+
+}
+
+loadBedsSection();
+
+</script>

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zain HMS - Admin Panel</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">🏥</div>
+                <h2>ZAIN HMS</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-section="patients">
+                    <span class="icon">👥</span> Patients
+                </a>
+                <a href="#" class="nav-item" data-section="doctors">
+                    <span class="icon">👨‍⚕️</span> Doctors
+                </a>
+                <a href="#" class="nav-item" data-section="appointments">
+                    <span class="icon">📅</span> Appointments
+                </a>
+                <a href="#" class="nav-item" data-section="beds">
+                    <span class="icon">🛏️</span> Beds
+                </a>
+                <a href="#" class="nav-item" data-section="ai">
+                    <span class="icon">🤖</span> AI Assistant
+                </a>
+                <a href="#" class="nav-item" data-section="reports">
+                    <span class="icon">📑</span> Reports
+                </a>
+                <a href="#" class="nav-item" data-section="analytics">
+                    <span class="icon">📈</span> Analytics
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="social-icons">
+                    <a href="https://github.com/zainakm2005" target="_blank" class="social-icon github" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/r%E1%B4%80s%CA%9C%C9%AA%E1%B4%85%E1%B4%87%E1%B4%87%C9%B4-a%E1%B4%8B%E1%B4%8D-6498b5396?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-icon linkedin" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="user-info">
+                    <span id="username"></span>
+                    <span class="role-badge">Admin</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section active">
+                <!-- search bar removed as per request -->
+
+                <div class="dashboard-stats">
+                    <div class="stat-card stat-blue">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <h3>Total Patients</h3>
+                            <p id="totalPatients" class="stat-number">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-green">
+                        <div class="stat-icon">👨‍⚕️</div>
+                        <div class="stat-content">
+                            <h3>Appointments</h3>
+                            <p id="scheduledAppointments" class="stat-number">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-purple">
+                        <div class="stat-icon">👩‍⚕️</div>
+                        <div class="stat-content">
+                            <h3>Doctors</h3>
+                            <p id="totalDoctors" class="stat-number">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-gold">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-content">
+                            <h3>Avg Rating</h3>
+                            <p id="avgRating" class="stat-number">4.8</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <div class="chart-card">
+                        <h4>Appointment Activity</h4>
+                        <canvas id="appointmentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients Section -->
+            
+            <!-- AI Assistant Section -->
+            <div id="ai" class="section">
+                <div class="section-header">
+                    <h2>AI Assistant</h2>
+                </div>
+                <div class="ai-container">
+                    <textarea id="aiPrompt" placeholder="Ask a question..." rows="4"></textarea>
+                    <button class="btn-primary" onclick="sendAiPrompt()">Submit</button>
+                    <div id="aiResponse" class="ai-response"></div>
+                </div>
+            </div>
+
+                <!-- Profile Modal -->
+                <div id="profileModal" class="modal" style="display:none;">
+                    <div class="modal-content">
+                        <span class="close" onclick="closeModal('profileModal')">&times;</span>
+                        <h2>Edit Profile</h2>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label>Display Name</label>
+                                <input type="text" id="profileDisplayName" placeholder="Your name">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="profileEmailInput" placeholder="you@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Profile Picture</label>
+                                <input type="file" id="profileAvatarInput" accept="image/*">
+                                <small>Optional - choose an image to upload</small>
+                                <div id="profileAvatarPreviewContainer" style="margin-top:8px;display:none;">
+                                    <img id="profileAvatarPreview" src="" alt="current avatar" style="max-height:60px;border-radius:50%;" />
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Save Profile</button>
+                        </form>
+                    </div>
+                </div>
+            <!-- Analytics Section -->
+            <div id="analytics" class="section">
+                <div class="section-header">
+                    <h2>Analytics & Reports</h2>
+                </div>
+                
+                <div class="analytics-stats">
+                    <div class="stat-card stat-blue">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <h3>Total Patients</h3>
+                            <p id="analyticsPatients" class="stat-number">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-green">
+                        <div class="stat-icon">👨‍⚕️</div>
+                        <div class="stat-content">
+                            <h3>Total Doctors</h3>
+                            <p id="analyticsDoctors" class="stat-number">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-orange">
+                        <div class="stat-icon">🛏️</div>
+                        <div class="stat-content">
+                            <h3>Available Beds</h3>
+                            <p id="analyticsBeds" class="stat-number">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-purple">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-content">
+                            <h3>Total Revenue</h3>
+                            <p id="analyticsRevenue" class="stat-number">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-purple">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-content">
+                            <h3>Monthly Revenue</h3>
+                            <p id="analyticsMonthlyRevenue" class="stat-number">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-charts">
+                    <div class="chart-card">
+                        <h4>Patient Trends</h4>
+                        <canvas id="analyticsPatientChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Appointment Activity</h4>
+                        <canvas id="analyticsAppointmentChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Revenue by Month</h4>
+                        <canvas id="analyticsRevenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analytics-charts">
+                    <div class="chart-card">
+                        <h4>Departments Overview</h4>
+                        <canvas id="analyticsDepartmentChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Bed Status Distribution</h4>
+                        <canvas id="analyticsBedChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports" class="section">
+                <div class="section-header">
+                    <h2>Reports</h2>
+                    <!-- optionally could add export buttons here -->
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="reportSearch" placeholder="Search reports...">
+                    <div class="date-filters">
+                        <input type="date" id="reportStartDate">
+                        <input type="date" id="reportEndDate">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>No of Appointment</th>
+                                <th>Revenue Generated</th>
+                                <th>Follow Ups</th>
+                                <th>Remarks</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings" class="section">
+                <div class="section-header">
+                    <h2>Settings & System Information</h2>
+                </div>
+
+                <div class="admin-profile-card">
+                    <div class="profile-header">
+                        <div class="profile-icon" id="adminProfilePic">👤</div>
+                        <div class="profile-details">
+                            <h3 id="adminName">Administrator</h3>
+                            <p id="adminEmail">admin@hospital.com</p>
+                            <span class="role-badge" id="adminRole">Admin</span>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px;">
+                        <button class="btn-primary" id="editProfileBtn">Edit Profile</button>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="info-item">
+                        <label>Total User Accounts</label>
+                        <p id="totalAccounts" class="info-value">0</p>
+                    </div>
+                </div>
+
+                <div class="accounts-list">
+                    <h3>User Accounts</h3>
+                    <div id="userAccountsList" class="accounts-table">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients Section -->
+            <div id="patients" class="section">
+                <div class="section-header">
+                    <h2>Manage Patients</h2>
+                    <button class="btn-primary" onclick="openPatientModal()">+ Add Patient</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="patientSearch" placeholder="Search patients...">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Blood Group</th>
+                                <th>City</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientsList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Doctors Section -->
+            <div id="doctors" class="section">
+                <div class="section-header">
+                    <h2>Manage Doctors</h2>
+                    <button class="btn-primary" onclick="openDoctorModal()">+ Add Doctor</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="doctorSearch" placeholder="Search doctors...">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Specialization</th>
+                                <th>Department</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doctorsList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Appointments Section -->
+            <div id="appointments" class="section">
+                <div class="section-header">
+                    <h2>Manage Appointments</h2>
+                    <button class="btn-primary" onclick="openAppointmentModal()">+ Add Appointment</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="appointmentSearch" placeholder="Search appointments...">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Beds Section -->
+            <div id="beds" class="section">
+                <div class="section-header">
+                    <h2>Bed Management</h2>
+                    <button class="btn-primary" onclick="openBedModal()">+ Add Bed</button>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Bed Number</th>
+                                <th>Ward</th>
+                                <th>Status</th>
+                                <th>Assigned Patient</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bedsList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Staff Section -->
+            <div id="staff" class="section">
+                <div class="section-header">
+                    <h2>Staff Management</h2>
+                    <button class="btn-primary" onclick="openStaffModal()">+ Add Staff</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="staffSearch" placeholder="Search staff...">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Position</th>
+                                <th>Department</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Billing Section -->
+            <div id="billing" class="section">
+                <div class="section-header">
+                    <h2>Billing Management</h2>
+                    <button class="btn-primary" onclick="openBillingModal()">+ Add Bill</button>
+                </div>
+
+                <div class="filter-bar">
+                    <select id="billingFilter">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="paid">Paid</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="billingList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Medical Records Section -->
+            <div id="records" class="section">
+                <div class="section-header">
+                    <h2>Medical Records</h2>
+                    <button class="btn-primary" onclick="openRecordModal()">+ Add Record</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="recordSearch" placeholder="Search records...">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Diagnosis</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="patientModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('patientModal')">&times;</span>
+            <h2>Add/Edit Patient</h2>
+            <form id="patientForm">
+                <input type="hidden" id="patientId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="patientFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" id="patientLastName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="patientEmail">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="patientPhone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="patientDOB">
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="patientGender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Blood Group</label>
+                        <input type="text" id="patientBloodGroup">
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="patientCity">
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label>Address</label>
+                    <textarea id="patientAddress"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Save Patient</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="doctorModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('doctorModal')">&times;</span>
+            <h2>Add/Edit Doctor</h2>
+            <form id="doctorForm">
+                <input type="hidden" id="doctorId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="doctorFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" id="doctorLastName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="doctorEmail">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="doctorPhone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Specialization</label>
+                        <select id="doctorSpecialization" required>
+                            <!-- populated via JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>License Number</label>
+                        <input type="text" id="doctorLicense">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <select id="doctorDepartment">
+                        <!-- populated via JS -->
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Save Doctor</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('appointmentModal')">&times;</span>
+            <h2>Add/Edit Appointment</h2>
+            <form id="appointmentForm">
+                <input type="hidden" id="appointmentId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Patient</label>
+                        <select id="appointmentPatient" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Doctor</label>
+                        <select id="appointmentDoctor" required></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="time" id="appointmentTime" required>
+                    </div>
+                </div>
+                <!-- category removed per new requirements -->
+                <div class="form-group" id="amountGroup" style="display:none;">
+                    <label>Billing Amount</label>
+                    <input type="number" id="appointmentAmount" step="0.01" placeholder="Enter billing amount">
+                    <small class="note">(only required when status is completed; can be edited later and appears in reports)</small>
+                </div>
+                <div class="form-group">
+                    <label>Reason</label>
+                    <textarea id="appointmentReason"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="appointmentStatus" required>
+                        <option value="scheduled">Scheduled</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Save Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="bedModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bedModal')">&times;</span>
+            <h2>Add/Edit Bed</h2>
+            <form id="bedForm">
+                <input type="hidden" id="bedId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Bed Number</label>
+                        <input type="text" id="bedNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ward</label>
+                        <input type="text" id="bedWard">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Availability Status</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="bedStatus" value="available" onchange="togglePatientField()" checked>
+                                Available
+                            </label>
+                            <label>
+                                <input type="radio" name="bedStatus" value="occupied" onchange="togglePatientField()">
+                                Occupied
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row" id="patientFieldRow" style="display: none;">
+                    <div class="form-group">
+                        <label>Patient Name</label>
+                        <select id="bedPatient" onchange="updatePatientId()">
+                            <option value="">Select Patient</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Save Bed</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="staffModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('staffModal')">&times;</span>
+            <h2>Add/Edit Staff</h2>
+            <form id="staffForm">
+                <input type="hidden" id="staffId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="staffFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" id="staffLastName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Position</label>
+                        <input type="text" id="staffPosition">
+                    </div>
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text" id="staffDepartment">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="staffPhone">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="staffEmail">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Hire Date</label>
+                        <input type="date" id="staffHireDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Salary</label>
+                        <input type="number" id="staffSalary">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Save Staff</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="billingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('billingModal')">&times;</span>
+            <h2>Add/Edit Bill</h2>
+            <form id="billingForm">
+                <input type="hidden" id="billingId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Patient</label>
+                        <select id="billingPatient" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" id="billingAmount" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="billingDescription"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Save Bill</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="recordModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('recordModal')">&times;</span>
+            <h2>Add Medical Record</h2>
+            <form id="recordForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Patient</label>
+                        <select id="recordPatient" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Doctor</label>
+                        <select id="recordDoctor"></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Diagnosis</label>
+                    <textarea id="recordDiagnosis"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Prescription</label>
+                    <textarea id="recordPrescription"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="recordNotes"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Save Record</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <!-- Separated admin JavaScript modules -->
+    <!-- IMPORTANT: admin-init depends on functions defined in the modules below -->
+    <script src="/panels/admin/js/admin-utils.js"></script>
+    <script src="/panels/admin/js/admin-patients.js"></script>
+    <script src="/panels/admin/js/admin-doctors.js"></script>
+    <script src="/panels/admin/js/admin-appointments.js"></script>
+    <script src="/panels/admin/js/admin-beds.js"></script>
+    <script src="/panels/admin/js/admin-staff.js"></script>
+    <script src="/panels/admin/js/admin-billing.js"></script>
+    <script src="/panels/admin/js/admin-records.js"></script>
+    <script src="/panels/admin/js/admin-reports.js"></script>
+    <script src="/panels/admin/js/admin-analytics.js"></script>
+    <script src="/panels/admin/js/admin-navigation.js"></script>
+    <script src="/panels/admin/js/admin-init.js"></script>
+</body>
+</html>

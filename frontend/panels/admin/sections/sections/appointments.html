@@ -1,0 +1,8 @@
+<div id="appointments-header"></div>
+<div id="appointments-search"></div>
+<div id="appointments-table"></div>
+<script>
+fetch('/sections/components/appointments_header.html').then(r => r.text()).then(h => document.getElementById('appointments-header').innerHTML = h);
+fetch('/sections/components/appointments_search.html').then(r => r.text()).then(h => document.getElementById('appointments-search').innerHTML = h);
+fetch('/sections/components/appointments_table.html').then(r => r.text()).then(h => document.getElementById('appointments-table').innerHTML = h);
+</script>

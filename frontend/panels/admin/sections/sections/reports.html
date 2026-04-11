@@ -1,0 +1,8 @@
+<div id="reports-header"></div>
+<div id="reports-search"></div>
+<div id="reports-table"></div>
+<script>
+fetch('/sections/components/reports_header.html').then(r => r.text()).then(h => document.getElementById('reports-header').innerHTML = h);
+fetch('/sections/components/reports_search.html').then(r => r.text()).then(h => document.getElementById('reports-search').innerHTML = h);
+fetch('/sections/components/reports_table.html').then(r => r.text()).then(h => document.getElementById('reports-table').innerHTML = h);
+</script>

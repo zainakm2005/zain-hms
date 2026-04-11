@@ -1,0 +1,6 @@
+<div id="settings-header"></div>
+<div id="settings-profile"></div>
+<script>
+fetch('/panels/reception/sections/components/settings_header.html').then(r => r.text()).then(h => document.getElementById('settings-header').innerHTML = h);
+fetch('/panels/reception/sections/components/settings_profile.html').then(r => r.text()).then(h => document.getElementById('settings-profile').innerHTML = h);
+</script>

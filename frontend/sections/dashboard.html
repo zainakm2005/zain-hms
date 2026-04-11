@@ -1,0 +1,35 @@
+<script>
+
+async function loadComponent(id, url) {
+
+    const res = await fetch(url);
+    const html = await res.text();
+
+    const el = document.getElementById(id);
+
+    if(el){
+        el.innerHTML = html;
+    }
+
+    // run reception loaders AFTER component loads
+    if(typeof loadPatients === "function") loadPatients();
+    if(typeof loadDoctors === "function") loadDoctors();
+    if(typeof loadAppointments === "function") loadAppointments();
+    if(typeof loadBeds === "function") loadBeds();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    loadComponent(
+        "dashboard-welcome",
+        "/sections/components/dashboard_welcome.html"
+    );
+
+    loadComponent(
+        "dashboard-stats",
+        "/sections/components/dashboard_stats.html"
+    );
+
+});
+
+</script>

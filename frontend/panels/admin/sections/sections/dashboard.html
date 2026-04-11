@@ -1,0 +1,6 @@
+<div id="dashboard-welcome"></div>
+<div id="dashboard-stats"></div>
+<script>
+fetch('/sections/components/dashboard_welcome.html').then(r => r.text()).then(h => document.getElementById('dashboard-welcome').innerHTML = h);
+fetch('/sections/components/dashboard_stats.html').then(r => r.text()).then(h => document.getElementById('dashboard-stats').innerHTML = h);
+</script>

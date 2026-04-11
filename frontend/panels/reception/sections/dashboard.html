@@ -1,0 +1,17 @@
+<div id="dashboard-welcome"></div>
+<div id="dashboard-stats"></div>
+<script>
+fetch('/panels/reception/sections/components/dashboard_welcome.html')
+    .then(r => r.text())
+    .then(h => {
+        const el = document.getElementById('dashboard-welcome');
+        if (el) el.innerHTML = h;
+    });
+
+fetch('/panels/reception/sections/components/dashboard_stats.html')
+    .then(r => r.text())
+    .then(h => {
+        const el = document.getElementById('dashboard-stats');
+        if (el) el.innerHTML = h;
+    });
+</script>

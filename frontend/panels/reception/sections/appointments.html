@@ -1,0 +1,23 @@
+<div id="appointments-header"></div>
+<div id="appointments-table"></div>
+
+<script>
+
+async function loadAppointmentsSection(){
+
+const header = await fetch('/panels/reception/sections/components/appointments_header.html').then(r=>r.text());
+document.getElementById('appointments-header').innerHTML = header;
+
+const table = await fetch('/panels/reception/sections/components/appointments_table.html').then(r=>r.text());
+document.getElementById('appointments-table').innerHTML = table;
+
+// load appointments AFTER table exists
+if(typeof loadAppointments === "function"){
+loadAppointments();
+}
+
+}
+
+loadAppointmentsSection();
+
+</script>
